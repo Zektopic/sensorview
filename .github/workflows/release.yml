@@ -30,6 +30,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   # Resolves the version once and, on a manual run, creates the tag. Kept out
   # of the build matrix deliberately: three platforms racing to create the same

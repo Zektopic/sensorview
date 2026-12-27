@@ -326,7 +326,7 @@ fn processes_tab(ui: &mut egui::Ui, s: &Shared, pal: &Palette, state: &mut State
                             }
                         });
                         row.col(|ui| {
-                            let t = (peak_mem > 0.0).then(|| r.mem_bytes as f32 / peak_mem);
+                            let t = (peak_mem > 0.0).then_some(r.mem_bytes as f32 / peak_mem);
                             heat_cell(ui, pal, &procs::format_bytes(r.mem_bytes), t);
                         });
                         row.col(|ui| {
